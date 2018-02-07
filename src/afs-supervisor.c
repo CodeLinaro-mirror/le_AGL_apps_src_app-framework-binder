@@ -249,7 +249,8 @@ static int init(const char *spec)
 		return -1;
 	}
 
-	afb_session_init(100, 600, "");
+	rc = afb_session_init(100, 600, "");
+	/* TODO check that value */
 
 	/* create the apisets */
 	main_apiset = afb_apiset_create(supervision_apiname, 0);
@@ -325,6 +326,7 @@ int main(int ac, char **av)
 	/* enter job processing */
 	jobs_start(3, 0, 10, start, av[1]);
 	WARNING("hoops returned from jobs_enter! [report bug]");
+	return 1;
 }
 
 /*********************************************************************************************************/
@@ -370,6 +372,36 @@ static void f_do(struct afb_req req)
 	}
 }
 
+static void f_trace(struct afb_req req)
+{
+	afb_req_fail(req, "not-yet", "not yet implemented");
+}
+
+static void f_session_list(struct afb_req req)
+{
+	afb_req_fail(req, "not-yet", "not yet implemented");
+}
+
+static void f_session_close(struct afb_req req)
+{
+	afb_req_fail(req, "not-yet", "not yet implemented");
+}
+
+static void f_exit(struct afb_req req)
+{
+	afb_req_fail(req, "not-yet", "not yet implemented");
+}
+
+static void f_wait(struct afb_req req)
+{
+	afb_req_fail(req, "not-yet", "not yet implemented");
+}
+
+static void f_break(struct afb_req req)
+{
+	afb_req_fail(req, "not-yet", "not yet implemented");
+}
+
 static const struct afb_auth _afb_auths_v2_supervision[] = {
 	/* 0 */
 	{
@@ -389,6 +421,48 @@ static const struct afb_verb_v2 _afb_verbs_v2_supervision[] = {
     {
         .verb = "do",
         .callback = f_do,
+        .auth = &_afb_auths_v2_supervision[0],
+        .info = NULL,
+        .session = AFB_SESSION_NONE_V2
+    },
+    {
+        .verb = "trace",
+        .callback = f_trace,
+        .auth = &_afb_auths_v2_supervision[0],
+        .info = NULL,
+        .session = AFB_SESSION_NONE_V2
+    },
+    {
+        .verb = "session-list",
+        .callback = f_session_list,
+        .auth = &_afb_auths_v2_supervision[0],
+        .info = NULL,
+        .session = AFB_SESSION_NONE_V2
+    },
+    {
+        .verb = "session-close",
+        .callback = f_session_close,
+        .auth = &_afb_auths_v2_supervision[0],
+        .info = NULL,
+        .session = AFB_SESSION_NONE_V2
+    },
+    {
+        .verb = "exit",
+        .callback = f_exit,
+        .auth = &_afb_auths_v2_supervision[0],
+        .info = NULL,
+        .session = AFB_SESSION_NONE_V2
+    },
+    {
+        .verb = "wait",
+        .callback = f_wait,
+        .auth = &_afb_auths_v2_supervision[0],
+        .info = NULL,
+        .session = AFB_SESSION_NONE_V2
+    },
+    {
+        .verb = "break",
+        .callback = f_break,
         .auth = &_afb_auths_v2_supervision[0],
         .info = NULL,
         .session = AFB_SESSION_NONE_V2
